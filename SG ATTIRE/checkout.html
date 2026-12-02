@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SG ATTIRE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --beige-accent: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: rgba(212, 175, 55, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: #1a1a1a; }
+        
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 22px 8%; 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none;}
+        
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+        
+        .section-title { font-family: 'Cinzel', serif; font-size: 22px; color: var(--gold-primary); margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 12px; letter-spacing: 1px; color: var(--beige-accent); margin-bottom: 6px; text-transform: uppercase; font-weight: 600; }
+        input[type="text"], input[type="email"], input[type="tel"], textarea { 
+            width: 100%; 
+            padding: 12px; 
+            background: var(--card-bg); 
+            border: 1px solid var(--border-color); 
+            color: #1a1a1a; 
+            border-radius: 6px; 
+            font-size: 14px; 
+            outline: none; 
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--gold-primary); background: #ffffff; box-shadow: 0 0 5px rgba(212, 175, 55, 0.3); }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        /* Payment Option Styles */
+        .payment-options {
+            margin-top: 25px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        .payment-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+        .payment-label:hover {
+            background: #ffffff;
+        }
+        .payment-label input[type="radio"] {
+            accent-color: var(--gold-primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .order-summary { 
+            background: var(--card-bg); 
+            padding: 25px; 
+            border-radius: 10px; 
+            border: 1px solid var(--border-color); 
+            height: fit-content; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 14px; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px; }
+        .summary-item:last-child { border-bottom: none; }
+        
+        .btn-place-order { 
+            width: 100%; 
+            padding: 15px; 
+            background: var(--gold-gradient); 
+            color: #ffffff; 
+            border: none; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            margin-top: 15px; 
+        }
+        .btn-place-order:hover { box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); opacity: 0.95; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'index' %}" class="logo">SG ATTIRE</a>
+    </header>
+
+    <div class="container">
+        <div>
+            <h2 class="section-title">SHIPPING DETAILS</h2>
+            <form action="{% url 'checkout' %}" method="POST">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Street Address</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" name="pincode" required>
+                    </div>
+                </div>
+
+                <!-- PAYMENT METHOD SECTION -->
+                <h2 class="section-title" style="margin-top: 30px;">PAYMENT METHOD</h2>
+                <div class="payment-options">
+                    <label class="payment-label">
+                        <input type="radio" name="payment_method" value="COD" id="pay_cod" checked onchange="updateButtonText()">
+                        Cash on Delivery (COD)
+                    </label>
+                    <label class="payment-label">
+                        <input type="radio" name="payment_method" value="ONLINE" id="pay_online" onchange="updateButtonText()">
+                        Online Payment (UPI, Cards, NetBanking via Razorpay)
+                    </label>
+                </div>
+
+                <button type="submit" id="submit_btn" class="btn-place-order">PLACE ORDER (COD)</button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h2 class="section-title">ORDER SUMMARY</h2>
+            {% for item in cart_items %}
+                <div class="summary-item">
+                    <div>
+                        <strong style="color: var(--beige-accent);">{{ item.product.name }}</strong>
+                        <div style="font-size: 12px; color: var(--text-muted);">Size: {{ item.size }} | Qty: {{ item.quantity }}</div>
+                    </div>
+                    <span style="color: var(--gold-primary); font-weight: 600;">₹{{ item.item_total }}</span>
+                </div>
+            {% endfor %}
+
+            <div style="border-top: 1px solid var(--border-color); margin-top: 20px; padding-top: 15px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 700;">
+                <span>Total Amount:</span>
+                <span style="color: var(--gold-primary);">₹{{ total_price }}</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateButtonText() {
+            var btn = document.getElementById('submit_btn');
+            var isOnline = document.getElementById('pay_online').checked;
+            if (isOnline) {
+                btn.innerText = "PROCEED TO PAY (₹{{ total_price }})";
+            } else {
+                btn.innerText = "PLACE ORDER (COD)";
+            }
+        }
+        window.onload = function() {
+            updateButtonText();
+        };
+    </script>
+</body>
+</html>

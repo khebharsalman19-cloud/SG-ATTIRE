@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - SG ATTIRE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --border-color: rgba(212, 175, 55, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: #1a1a1a; }
+        
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 22px 8%; 
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none;}
+        
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .page-title { font-family: 'Cinzel', serif; font-size: 26px; color: var(--gold-primary); margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        
+        .wishlist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; }
+        .wishlist-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .wishlist-card img { width: 100%; height: 260px; object-fit: cover; }
+        .card-details { padding: 15px; }
+        .product-title { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+        .product-price { color: var(--gold-primary); font-weight: 700; font-size: 15px; margin-bottom: 15px; }
+        
+        .btn-group { display: flex; gap: 8px; }
+        .btn-view { flex: 1; text-align: center; padding: 10px; background: var(--gold-gradient); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; border-radius: 4px; }
+        .btn-remove { padding: 10px 12px; background: #ff4d4d; color: #fff; text-decoration: none; font-size: 13px; border-radius: 4px; font-weight: 600; }
+        .empty-msg { text-align: center; padding: 50px 0; color: #666; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'index' %}" class="logo">SG ATTIRE</a>
+        <a href="{% url 'index' %}" style="text-decoration: none; color: #1a1a1a; font-weight: 600;">← Back to Shop</a>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">MY WISHLIST</h1>
+
+        {% if wishlist_items %}
+            <div class="wishlist-grid">
+                {% for item in wishlist_items %}
+                    <div class="wishlist-card">
+                        {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% endif %}
+                        <div class="card-details">
+                            <div class="product-title">{{ item.product.name }}</div>
+                            <div class="product-price">₹{{ item.product.price }}</div>
+                            <div class="btn-group">
+                                <a href="{% url 'product_detail' item.product.id %}" class="btn-view">View Product</a>
+                                <a href="{% url 'remove_from_wishlist' item.product.id %}" class="btn-remove">✕</a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-msg">
+                <p>Your Wishlist is Empty ! 🛍️</p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

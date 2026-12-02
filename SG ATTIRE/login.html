@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SG ATTIRE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --beige-accent: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: #1a1a1a; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-logo { text-align: center; font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700; letter-spacing: 3px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; text-decoration: none; display: block; }
+        .auth-title { text-align: center; font-family: 'Cinzel', serif; font-size: 20px; color: var(--beige-accent); margin-bottom: 25px; letter-spacing: 1px; }
+
+        form p { margin-bottom: 18px; display: flex; flex-direction: column; }
+        form label { font-size: 13px; color: var(--beige-accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+        form input { background: #ffffff; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; color: #1a1a1a; font-size: 14px; outline: none; transition: 0.3s; }
+        form input:focus { border-color: var(--gold-primary); box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+
+        .forgot-pass-wrapper { text-align: right; margin-top: -10px; margin-bottom: 18px; }
+        .forgot-pass-link { font-size: 12px; color: var(--gold-primary); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .forgot-pass-link:hover { text-decoration: underline; }
+
+        .btn-submit { width: 100%; padding: 12px; background: var(--gold-gradient); border: none; border-radius: 8px; color: #ffffff; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; margin-top: 5px; transition: 0.3s; }
+        .btn-submit:hover { box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); opacity: 0.95; }
+
+        .auth-footer { text-align: center; margin-top: 25px; font-size: 13px; color: var(--text-muted); }
+        .auth-footer a { color: var(--gold-primary); text-decoration: none; font-weight: 600; }
+        .auth-footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <a href="{% url 'index' %}" class="brand-logo">SG ATTIRE</a>
+        <h2 class="auth-title">Login to SG ATTIRE</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <div class="forgot-pass-wrapper">
+                <a href="{% url 'password_reset' %}" class="forgot-pass-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-submit">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>New user? <a href="{% url 'register' %}">Register here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

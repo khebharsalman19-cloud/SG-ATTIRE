@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - SG ATTIRE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --beige-accent: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: rgba(212, 175, 55, 0.3);
+            --danger-color: #d9534f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: #1a1a1a; padding: 30px 8%; }
+
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 40px; }
+        .logo { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700; letter-spacing: 3px; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+
+        .user-welcome { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; background: var(--card-bg); padding: 20px 25px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03); }
+        .user-welcome h2 { font-family: 'Cinzel', serif; font-size: 22px; color: var(--beige-accent); }
+        
+        .nav-actions a { color: var(--gold-primary); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--gold-primary); padding: 8px 16px; border-radius: 20px; transition: 0.3s; margin-left: 10px; }
+        .nav-actions a:hover { background: var(--gold-gradient); color: #ffffff; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3); }
+
+        /* Django Alert Messages */
+        .messages { margin-bottom: 20px; list-style: none; }
+        .alert { padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+        .section-title { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-primary); margin-bottom: 20px; letter-spacing: 1.5px; }
+
+        .orders-grid { display: flex; flex-direction: column; gap: 15px; }
+        .order-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02); transition: 0.3s; }
+        .order-card:hover { border-color: var(--gold-primary); }
+        .order-id { font-weight: 700; color: var(--beige-accent); font-size: 16px; }
+        .order-price { color: var(--gold-primary); font-weight: 600; margin-top: 4px; }
+        .order-actions { display: flex; align-items: center; gap: 12px; }
+        .order-status { background: rgba(212, 175, 55, 0.1); color: #aa7c11; padding: 6px 12px; border-radius: 15px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border-color); }
+
+        /* Buttons Style */
+        .btn-pdf { display: inline-flex; align-items: center; gap: 5px; color: var(--gold-primary); font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--gold-primary); padding: 6px 14px; border-radius: 15px; background: rgba(212, 175, 55, 0.05); transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-pdf:hover { background: var(--gold-gradient); color: #ffffff; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25); }
+
+        .btn-cancel { display: inline-flex; align-items: center; gap: 5px; color: var(--danger-color); font-size: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--danger-color); padding: 6px 14px; border-radius: 15px; background: rgba(217, 83, 79, 0.05); transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; }
+        .btn-cancel:hover { background: var(--danger-color); color: #ffffff; box-shadow: 0 4px 12px rgba(217, 83, 79, 0.25); }
+
+        .empty-orders { background: var(--card-bg); padding: 30px; text-align: center; border-radius: 10px; border: 1px solid var(--border-color); color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'index' %}" class="logo">SG ATTIRE</a>
+        <div class="nav-actions">
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'wishlist' %}">Wishlist</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </header>
+
+    <div class="user-welcome">
+        <h2>Welcome, {{ request.user.username }}</h2>
+    </div>
+
+    <!-- Django Flash Messages -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h3 class="section-title">Your Order History</h3>
+
+    <div class="orders-grid">
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-card">
+                    <div>
+                        <div class="order-id">Order #{{ order.id }}</div>
+                        <div class="order-price">Total: ₹{{ order.total_amount }}</div>
+                    </div>
+                    <div class="order-actions">
+                        <span class="order-status">STATUS: {{ order.status|default:"Pending" }}</span>
+                        
+                        <a href="{% url 'download_invoice' order.id %}" class="btn-pdf">
+                            📥 PDF Invoice
+                        </a>
+                        
+                        <a href="{% url 'cancel_order' order.id %}" class="btn-cancel" onclick="return confirm('Are you sure you want to cancel this order?');">
+                            ✖ Cancel Order
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-orders">
+                <p>No past orders found.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

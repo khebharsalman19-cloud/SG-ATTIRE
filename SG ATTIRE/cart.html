@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Bag - SG ATTIRE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --beige-accent: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: rgba(212, 175, 55, 0.3);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-color); color: #1a1a1a; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 22px 8%; border-bottom: 1px solid var(--border-color); background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+        .logo { font-family: 'Cinzel', serif; font-size: 28px; font-weight: 700; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none;}
+
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .page-title { font-family: 'Cinzel', serif; text-align: center; font-size: 28px; color: var(--gold-primary); margin-bottom: 30px; letter-spacing: 2px; }
+
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th { text-align: left; padding: 15px; color: var(--gold-primary); font-size: 12px; letter-spacing: 1.5px; border-bottom: 1px solid var(--border-color); }
+        td { padding: 15px; border-bottom: 1px solid rgba(0,0,0,0.08); vertical-align: middle; color: #1a1a1a; }
+
+        .product-info { display: flex; align-items: center; gap: 15px; }
+        .product-info img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color); background-color: #f0f0f0; }
+        .product-name { font-weight: 600; color: var(--beige-accent); }
+        .product-size { font-size: 12px; color: var(--gold-primary); font-weight: 600; margin-top: 3px; }
+
+        .qty-btn { background: #ffffff; border: 1px solid var(--border-color); color: #1a1a1a; width: 28px; height: 28px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-flex; justify-content: center; align-items: center; font-weight: bold; }
+        .qty-btn:hover { border-color: var(--gold-primary); color: var(--gold-primary); background: rgba(212, 175, 55, 0.05); }
+
+        .btn-remove { color: #ff4d4d; text-decoration: none; font-size: 18px; font-weight: bold; }
+        .btn-remove:hover { color: #cc0000; }
+
+        .cart-summary { background: var(--card-bg); padding: 25px; border-radius: 10px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .total-price { font-size: 22px; font-weight: 700; color: var(--gold-primary); }
+
+        .btn { padding: 12px 25px; border-radius: 30px; font-weight: 700; text-decoration: none; font-size: 13px; letter-spacing: 1px; display: inline-block; transition: 0.3s; }
+        .btn-outline { border: 1px solid var(--gold-primary); color: var(--gold-primary); }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+        .btn-primary { background: var(--gold-gradient); color: #ffffff; border: none; }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); opacity: 0.95; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'index' %}" class="logo">SG ATTIRE</a>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">YOUR SHOPPING BAG</h1>
+
+        {% if cart_items %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>PRICE</th>
+                        <th>QUANTITY</th>
+                        <th>TOTAL</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <div class="product-info">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                                    {% endif %}
+                                    <div>
+                                        <div class="product-name">{{ item.product.name }}</div>
+                                        <div class="product-size">SIZE: {{ item.size }}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>₹{{ item.product.price }}</td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <a href="{% url 'update_cart_quantity' item.item_key 'decrease' %}" class="qty-btn">-</a>
+                                    <span style="font-weight: 600;">{{ item.quantity }}</span>
+                                    <a href="{% url 'update_cart_quantity' item.item_key 'increase' %}" class="qty-btn">+</a>
+                                </div>
+                            </td>
+                            <td style="color: var(--gold-primary); font-weight: 600;">₹{{ item.item_total }}</td>
+                            <td>
+                                <a href="{% url 'remove_from_cart' item.item_key %}" class="btn-remove">&times;</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <a href="{% url 'index' %}" class="btn btn-outline">CONTINUE SHOPPING</a>
+                <div>
+                    <span style="margin-right: 15px; color: var(--text-muted);">Grand Total: <strong class="total-price">₹{{ total_price }}</strong></span>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary">PROCEED TO CHECKOUT</a>
+                </div>
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 50px 0;">
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Your cart is currently empty.</p>
+                <a href="{% url 'index' %}" class="btn btn-primary">START SHOPPING</a>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

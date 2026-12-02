@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processing Payment - SG ATTIRE</title>
+</head>
+<body style="text-align: center; padding-top: 100px; font-family: sans-serif;">
+
+    <h2>Redirecting to Payment Gateway...</h2>
+    <p>Please do not refresh or close this page.</p>
+
+    <!-- Razorpay Checkout JS -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        var options = {
+            "key": "{{ razorpay_merchant_key }}",
+            "amount": "{{ razorpay_amount }}",
+            "currency": "{{ currency }}",
+            "name": "SG ATTIRE",
+            "description": "Order #{{ order.id }} Payment",
+            "order_id": "{{ razorpay_order_id }}",
+            "callback_url": "{{ callback_url }}",
+            "prefill": {
+                "name": "{{ order.first_name }} {{ order.last_name }}",
+                "email": "{{ order.email }}",
+                "contact": "{{ order.phone }}"
+            },
+            "theme": {
+                "color": "#d4af37"
+            }
+        };
+        var rzp1 = new Razorpay(options);
+        window.onload = function(){
+            rzp1.open();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG ATTIRE - Luxury Men's Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: #f9f9f9;
+            --gold-primary: #d4af37;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+            --beige-accent: #1a1a1a;
+            --beige-muted: #4a4a4a;
+            --text-muted: #666666;
+            --border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--beige-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold-primary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .auth-btn {
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: var(--gold-primary) !important;
+        }
+
+        .auth-btn:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Search Bar */
+        .search-form {
+            display: flex;
+            align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 4px 12px;
+        }
+
+        .search-form input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #1a1a1a;
+            padding: 6px;
+            font-size: 13px;
+            width: 150px;
+        }
+
+        .search-form button {
+            background: transparent;
+            border: none;
+            color: var(--gold-primary);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .cart-btn {
+            background: transparent;
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: 1px solid var(--gold-primary);
+            cursor: pointer;
+            color: var(--gold-primary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .cart-btn:hover {
+            background: var(--gold-gradient);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 8%;
+            background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--beige-accent);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Category Filter Buttons */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--beige-muted);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold-gradient);
+            color: #ffffff;
+            font-weight: 700;
+            border-color: transparent;
+        }
+
+        /* Products Grid */
+        .container {
+            padding: 20px 8% 60px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            margin-bottom: 15px;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-cat-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-primary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--beige-accent);
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: var(--gold-gradient);
+            color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <a href="{% url 'index' %}" class="logo">SG ATTIRE</a>
+    <nav>
+        <ul>
+            <li><a href="{% url 'index' %}" class="active">Home</a></li>
+            <li><a href="{% url 'index' %}#collection">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            
+            <!-- Dynamic Authentication Links -->
+            {% if request.user.is_authenticated %}
+                <li><a href="{% url 'profile' %}" class="auth-btn">👤 {{ request.user.username }}</a></li>
+                <li><a href="{% url 'logout' %}">Logout</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Login</a></li>
+                <li><a href="{% url 'register' %}" class="auth-btn">Register</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Search Form -->
+    <form action="{% url 'index' %}" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search attire..." value="{{ search_query|default:'' }}">
+        <button type="submit">🔍</button>
+    </form>
+
+    <a href="{% url 'cart_detail' %}" style="text-decoration: none;">
+        <button class="cart-btn">🛒 Cart ({{ cart_count|default:"0" }})</button>
+    </a>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>ELEVATE YOUR STYLE</h1>
+            <p>Discover our exclusive luxury collection crafted with precision and premium fabrics.</p>
+        </div>
+    </section>
+
+    <!-- Dynamic Category Links (Opens dedicated category page) -->
+    <div class="filter-container" id="categories">
+        <a href="{% url 'index' %}" class="filter-btn active">ALL</a>
+        {% for category in categories %}
+            <a href="{% url 'category_products' category.slug %}" class="filter-btn">
+                {{ category.name|upper }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <!-- Products Collection -->
+    <div class="container" id="collection">
+        <h2 class="section-title">OUR COLLECTION</h2>
+
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.id %}" style="text-decoration: none;">
+                        <div class="product-image-container">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="product-cat-tag">{{ product.category.name }}</div>
+                        <div class="product-title">{{ product.name }}</div>
+                    </a>
+                    <div class="product-price">₹{{ product.price }}</div>
+                    <a href="{% url 'product_detail' product.id %}" style="text-decoration: none;">
+                        <button class="add-to-cart">View & Select Size</button>
+                    </a>
+                </div>
+            {% empty %}
+                <p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">No products found matching your request.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>&copy; 2026 SG ATTIRE. All rights reserved. Premium Luxury Craftsmanship.</p>
+    </footer>
+
+</body>
+</html>
